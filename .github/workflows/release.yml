@@ -50,8 +50,8 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then
             if [[ ! "${BEFORE_SHA:-}" =~ ^[0-9a-f]{40}$ ]] \
               || ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
-              echo "Previous branch commit is unavailable; cannot determine whether modVersion changed" >&2
-              exit 1
+              echo "Previous branch commit is unavailable (history may have been rewritten); skipping release"
+              exit 0
             fi
 
             PREVIOUS_GRADLE_FILE="$RUNNER_TEMP/previous-build.gradle.kts"
