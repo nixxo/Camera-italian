@@ -207,10 +207,11 @@ jobs:
         run: |
           set -euo pipefail
           UPSTREAM_VERSION=$(bash .github/scripts/release-version.sh upstream-version)
-          if gh release view "$NEW_TAG" >/dev/null 2>&1; then
+          if gh release view "$NEW_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Release $NEW_TAG already exists" >&2
             exit 1
           fi
           gh release create "$NEW_TAG" "$ASSET" "$ASSET.sha256" \
+            --repo "$GITHUB_REPOSITORY" \
             --title "Camera IT ${NEW_TAG#v}" \
             --notes "Italian localization build based on upstream release $UPSTREAM_VERSION."
