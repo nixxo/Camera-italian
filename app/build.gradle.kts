@@ -45,7 +45,7 @@ android {
     namespace = "app.grapheneos.camera"
 
     defaultConfig {
-        applicationId = "app.grapheneos.camera"
+        applicationId = "io.github.nixxo.gos.camera"
         minSdk = 29
         targetSdk = 37
         versionCode = 95
@@ -62,12 +62,12 @@ android {
             if (useKeystoreProperties) {
                 signingConfig = signingConfigs.getByName("release")
             }
-            resValue("string", "app_name", "Camera")
+            resValue("string", "app_name", "Camera IT")
         }
 
         getByName("debug") {
             applicationIdSuffix = ".dev"
-            resValue("string", "app_name", "Camera d")
+            resValue("string", "app_name", "Camera IT d")
             // isDebuggable = false
         }
 
@@ -87,7 +87,20 @@ android {
     }
 
     androidResources {
-        localeFilters += listOf("en")
+        localeFilters += listOf("en", "it")
+    }
+}
+
+/*
+ * Italian Fork versioning: inherit upstream versionCode and append the localization revision.
+ */
+android {
+    defaultConfig {
+        val upstreamVersion = requireNotNull(versionCode)
+        val modVersion = 1
+
+        versionCode = upstreamVersion * 100 + modVersion
+        versionName = "$upstreamVersion-it.$modVersion"
     }
 }
 
